@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Fonts ─────────────────────────────────────────────── */
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/assets/fonts/InstrumentSerif-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/assets/fonts/InstrumentSerif-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Design Tokens ─────────────────────────────────────── */
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Warm parchment palette */
+    --background: 0.97 0.008 75;          /* warm cream */
+    --foreground: 0.22 0.02 55;           /* warm dark brown */
+
+    --card: 0.99 0.005 80;               /* near-white parchment */
+    --card-foreground: 0.22 0.02 55;
+
+    --popover: 0.99 0.005 80;
+    --popover-foreground: 0.22 0.02 55;
+
+    --primary: 0.35 0.04 55;             /* warm dark ink */
+    --primary-foreground: 0.98 0.005 80;
+
+    --secondary: 0.93 0.015 75;          /* light parchment tint */
+    --secondary-foreground: 0.28 0.025 55;
+
+    --muted: 0.93 0.012 75;
+    --muted-foreground: 0.52 0.018 60;
+
+    --accent: 0.72 0.08 55;              /* warm sepia accent */
+    --accent-foreground: 0.99 0.005 80;
+
+    --destructive: 0.58 0.22 27;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.86 0.018 70;
+    --input: 0.88 0.015 72;
+    --ring: 0.55 0.035 65;
+
+    /* chart tokens (unused but required) */
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    /* sidebar tokens */
+    --sidebar: 0.93 0.012 75;
+    --sidebar-foreground: 0.22 0.02 55;
+    --sidebar-primary: 0.35 0.04 55;
+    --sidebar-primary-foreground: 0.98 0.005 80;
+    --sidebar-accent: 0.88 0.018 72;
+    --sidebar-accent-foreground: 0.22 0.02 55;
+    --sidebar-border: 0.86 0.018 70;
+    --sidebar-ring: 0.55 0.035 65;
+
+    /* App-specific tokens */
+    --note-line: oklch(0.88 0.012 70);
+    --note-shadow: 0 2px 12px oklch(0.4 0.02 55 / 0.12), 0 1px 3px oklch(0.4 0.02 55 / 0.08);
+    --note-shadow-hover: 0 6px 24px oklch(0.4 0.02 55 / 0.18), 0 2px 8px oklch(0.4 0.02 55 / 0.1);
+    --overlay-bg: oklch(0.97 0.008 75 / 0.78);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Figtree", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ── Note card ruled lines texture ─────────────────────── */
+.note-card {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 27px,
+    var(--note-line) 27px,
+    var(--note-line) 28px
+  );
+}
+
+/* ── Frosted glass overlay ──────────────────────────────── */
+.glass-overlay {
+  background: var(--overlay-bg);
+  backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+}
+
+/* ── Focus visible ring ─────────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid oklch(var(--ring));
+  outline-offset: 2px;
+}
